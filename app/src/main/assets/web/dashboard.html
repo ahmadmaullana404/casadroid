@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>HomeServer — Personal Dashboard</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#002113",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#d2d9f4",
+            "surface-container": "#eaedff",
+            "surface-container-highest": "#dae2fd",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#316bf3",
+            "primary-fixed-dim": "#89ceff",
+            "error-container": "#ffdad6",
+            "outline": "#6e7881",
+            "primary": "#006591",
+            "on-surface-variant": "#3e4850",
+            "surface-container-low": "#f2f3ff",
+            "inverse-on-surface": "#eef0ff",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#00b17b",
+            "surface-bright": "#faf8ff",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-primary-fixed": "#001e2f",
+            "surface-container-high": "#e2e7ff",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#6ffbbe",
+            "outline-variant": "#bec8d2",
+            "on-secondary": "#ffffff",
+            "tertiary": "#006c49",
+            "secondary-fixed": "#dbe1ff",
+            "on-surface": "#131b2e",
+            "primary-fixed": "#c9e6ff",
+            "on-tertiary-container": "#003b26",
+            "inverse-surface": "#283044",
+            "secondary": "#0051d5",
+            "background": "#faf8ff",
+            "on-primary-fixed-variant": "#004c6e",
+            "surface-tint": "#006591",
+            "on-secondary-container": "#fefcff",
+            "on-primary-container": "#003751",
+            "surface": "#faf8ff",
+            "on-error": "#ffffff",
+            "primary-container": "#0ea5e9",
+            "inverse-primary": "#89ceff",
+            "on-primary": "#ffffff",
+            "on-background": "#131b2e",
+            "surface-variant": "#dae2fd"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; min-height: 100dvh; }
+    .glass-card {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    }
+    .glass-card:hover {
+      box-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface min-h-screen transition-colors duration-200 selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest/85 dark:bg-inverse-surface/90 backdrop-blur-md shadow-sm dark:shadow-none transition-colors duration-200">
+    <div class="w-full px-4 sm:px-6 py-3 flex items-center justify-between max-w-7xl mx-auto">
+      <a class="flex items-center gap-3 group" href="dashboard.html">
+        <div class="w-9 h-9 rounded-xl bg-primary-fixed dark:bg-on-primary-fixed-variant flex items-center justify-center text-primary dark:text-inverse-primary shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <span class="material-symbols-outlined text-[22px]">dns</span>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">HomeServer</span>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button aria-label="Toggle Light or Dark Mode" class="relative inline-flex items-center h-8 w-16 rounded-full bg-surface-container-high dark:bg-on-surface p-1 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-container" id="theme-toggle" type="button">
+          <span class="sr-only">Toggle theme</span>
+          <span class="flex items-center justify-between w-full px-1 text-on-surface-variant dark:text-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-primary dark:text-surface-variant">light_mode</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant dark:text-inverse-primary">dark_mode</span>
+          </span>
+          <span class="absolute left-1 w-6 h-6 rounded-full bg-surface-container-lowest dark:bg-primary-container shadow-sm transform transition-transform duration-200 dark:translate-x-8 flex items-center justify-center" id="theme-thumb"></span>
+        </button>
+        <div class="hidden sm:flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full bg-surface-container-low dark:bg-on-surface/40">
+          <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-semibold">A</div>
+          <span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface">Admin</span>
+        </div>
+        <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" id="logout-btn" title="Logout" type="button">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span class="hidden md:inline text-sm font-medium">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <section aria-label="System Monitoring">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary dark:text-inverse-primary">memory</span>
+              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Temp</span>
+            </div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/60 dark:bg-on-primary-fixed-variant/50 text-on-primary-fixed-variant dark:text-primary-fixed text-[11px] font-semibold tabular-nums" id="cpu-temp">42°C</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="temp-val">42.0°C</span>
+            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant">32-bit ARM</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-high dark:bg-on-surface overflow-hidden">
+            <div class="h-full bg-primary-container rounded-full transition-all duration-500" id="temp-bar" style="width: 42%;"></div>
+          </div>
+        </div>
+        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-secondary dark:text-secondary-fixed-dim">developer_board</span>
+              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">RAM Usage</span>
+            </div>
+            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="ram-percent">40%</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="ram-used">1.2 GB</span>
+            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="ram-total">/ 3.0 GB</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-high dark:bg-on-surface overflow-hidden">
+            <div class="h-full bg-secondary-container rounded-full transition-all duration-500" id="ram-bar" style="width: 40%;"></div>
+          </div>
+        </div>
+        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-tertiary dark:text-tertiary-fixed-dim">hard_drive</span>
+              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Storage</span>
+            </div>
+            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="storage-percent">44%</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="storage-used">14.2 GB</span>
+            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="storage-total">/ 32.0 GB</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-high dark:bg-on-surface overflow-hidden">
+            <div class="h-full bg-tertiary-container rounded-full transition-all duration-500" id="storage-bar" style="width: 44%;"></div>
+          </div>
+        </div>
+        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-tertiary dark:text-tertiary-fixed-dim">battery_charging_full</span>
+              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Power &amp; IP</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-tertiary dark:text-tertiary-fixed-dim">
+              <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+              Online
+            </span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1.5">
+            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="battery-level">88%</span>
+            <span class="text-[11px] font-semibold text-tertiary dark:text-tertiary-fixed-dim" id="charging-label">Charging</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-on-surface-variant dark:text-surface-variant">
+            <span class="material-symbols-outlined text-[14px]">lan</span>
+            <span class="text-xs font-medium tabular-nums truncate" id="host-ip-label">192.168.1.15:8080</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Quick Access">
+      <a class="glass-card group flex items-center justify-between bg-surface-container-lowest/90 dark:bg-on-surface/60 border border-outline-variant/60 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200 hover:border-primary-container/60" href="storage.html">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <span class="material-symbols-outlined text-[26px]">cloud_done</span>
+          </div>
+          <div>
+            <h2 class="text-base font-semibold text-on-surface dark:text-inverse-on-surface">Cloud Storage</h2>
+            <p class="text-sm text-on-surface-variant dark:text-surface-variant">Browse, upload &amp; manage server files</p>
+          </div>
+        </div>
+        <div class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-on-surface flex items-center justify-center text-on-surface-variant dark:text-surface-variant group-hover:bg-primary-fixed group-hover:text-primary transition-colors duration-200">
+          <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+        </div>
+      </a>
+    </section>
+    <section aria-label="Service Manager" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-on-surface dark:text-inverse-on-surface">Service Manager</h2>
+        <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">On-Demand Installer • 4 Services</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="services-grid"></div>
+    </section>
+  </main>
+  <div class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200" id="toast">
+    <div class="bg-on-surface dark:bg-surface-container-lowest text-inverse-on-surface dark:text-on-surface px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+      <span class="material-symbols-outlined text-[18px] text-primary-container">info</span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+  <script>
+    const THEME_KEY = "pocketsERVER_theme";
+    const SERVICES_KEY = "pocketsERVER_services_v1";
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      htmlEl.classList.toggle("dark", isDark);
+      htmlEl.classList.toggle("light", !isDark);
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark");
+    });
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      showToast("Logged out of HomeServer session");
+      setTimeout(() => { window.location.href = "login.html"; }, 500);
+    });
+    if (window.location.host) {
+      document.getElementById("host-ip-label").textContent = window.location.host;
+    }
+    async function refreshStats() {
+      try {
+        const res = await fetch("/api/stats");
+        if (!res.ok) return;
+        const d = await res.json();
+        const ramPct = d.ramTotalMb > 0 ? Math.round((d.ramUsedMb / d.ramTotalMb) * 100) : 0;
+        document.getElementById("ram-used").textContent = (d.ramUsedMb / 1024).toFixed(1) + " GB";
+        document.getElementById("ram-total").textContent = "/ " + (d.ramTotalMb / 1024).toFixed(1) + " GB";
+        document.getElementById("ram-percent").textContent = ramPct + "%";
+        document.getElementById("ram-bar").style.width = ramPct + "%";
+
+        const stUsed = parseFloat(d.storageUsedGb) || 0;
+        const stTot = parseFloat(d.storageTotalGb) || 1;
+        const stPct = Math.min(100, Math.round((stUsed / stTot) * 100));
+        document.getElementById("storage-used").textContent = stUsed.toFixed(1) + " GB";
+        document.getElementById("storage-total").textContent = "/ " + stTot.toFixed(1) + " GB";
+        document.getElementById("storage-percent").textContent = stPct + "%";
+        document.getElementById("storage-bar").style.width = stPct + "%";
+
+        document.getElementById("battery-level").textContent = (d.batteryPct ?? 0) + "%";
+        document.getElementById("charging-label").textContent = d.charging ? "Charging" : "Battery";
+        const t = Number(d.tempC ?? 0).toFixed(1);
+        document.getElementById("temp-val").textContent = t + "°C";
+        document.getElementById("cpu-temp").textContent = t + "°C";
+        document.getElementById("temp-bar").style.width = Math.min(100, Math.max(5, Math.round((d.tempC ?? 0) * 1.2))) + "%";
+      } catch (_) {}
+    }
+    refreshStats();
+    setInterval(refreshStats, 5000);
+
+    const defaultServices = [
+      { id: "nginx", name: "Nginx", desc: "Lightweight web server & reverse proxy", icon: "public", installed: false, running: false },
+      { id: "php", name: "PHP", desc: "Server-side scripting & PHP-FPM runtime", icon: "code", installed: false, running: false },
+      { id: "postgresql", name: "PostgreSQL", desc: "Relational database management system", icon: "database", installed: false, running: false },
+      { id: "9router", name: "9Router", desc: "Network routing & proxy service", icon: "router", installed: false, running: false }
+    ];
+    let services = JSON.parse(localStorage.getItem(SERVICES_KEY) || "null") || defaultServices;
+    function saveServices() { localStorage.setItem(SERVICES_KEY, JSON.stringify(services)); }
+    function getStatusBadgeHTML(svc) {
+      if (!svc.installed) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-1 rounded-full bg-surface-container-low dark:bg-on-surface text-on-surface-variant dark:text-surface-variant text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span><span>Not Installed</span></span>`;
+      }
+      if (svc.running) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-1 rounded-full bg-tertiary-fixed/80 dark:bg-on-tertiary-fixed-variant/50 text-on-tertiary-fixed-variant dark:text-tertiary-fixed text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span><span>Running</span></span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-1 rounded-full bg-error-container/70 dark:bg-on-error-container/40 text-on-error-container dark:text-error-container text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-error"></span><span>Stopped</span></span>`;
+    }
+    function renderServices() {
+      const grid = document.getElementById("services-grid");
+      grid.innerHTML = services.map((svc) => `
+        <div class="glass-card bg-surface-container-lowest/85 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-5 flex flex-col justify-between gap-5 transition-all duration-200" data-id="${svc.id}">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-primary-fixed/70 dark:bg-on-primary-fixed-variant/40 text-primary dark:text-inverse-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]">${svc.icon}</span>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-on-surface dark:text-inverse-on-surface">${svc.name}</h3>
+                ${getStatusBadgeHTML(svc)}
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-on-surface-variant dark:text-surface-variant">${svc.desc}</p>
+          <div class="pt-3 border-t border-outline-variant/30 dark:border-outline/20">
+            ${!svc.installed ? `
+              <button class="w-full py-2 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-sm" onclick="installService('${svc.id}', this)" type="button">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                <span>Install</span>
+              </button>
+            ` : `
+              <div class="flex items-center justify-between">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input ${svc.running ? "checked" : ""} class="sr-only peer" onchange="toggleService('${svc.id}', this.checked)" type="checkbox" />
+                  <div class="relative w-10 h-5 bg-outline-variant dark:bg-outline rounded-full peer peer-checked:bg-primary-container transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-surface-container-lowest after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5 shadow-sm"></div>
+                  <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">${svc.running ? "Running" : "Stopped"}</span>
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <button class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-on-surface text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface flex items-center justify-center transition-all duration-200 active:scale-95" onclick="showToast('Restarting ${svc.name}...')" title="Restart" type="button">
+                    <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                  </button>
+                  <button class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-on-surface text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface flex items-center justify-center transition-all duration-200 active:scale-95" onclick="showToast('Opening ${svc.name} config...')" title="Config" type="button">
+                    <span class="material-symbols-outlined text-[18px]">tune</span>
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `).join("");
+    }
+    function installService(id, btn) {
+      const svc = services.find((s) => s.id === id);
+      if (!svc) return;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Installing...</span>`;
+      showToast(`Installing ${svc.name} (32-bit package)...`);
+      setTimeout(() => {
+        svc.installed = true;
+        svc.running = true;
+        saveServices();
+        renderServices();
+        showToast(`${svc.name} installed and started`);
+      }, 1100);
+    }
+    function toggleService(id, isRunning) {
+      const svc = services.find((s) => s.id === id);
+      if (!svc) return;
+      svc.running = isRunning;
+      saveServices();
+      renderServices();
+      showToast(`${svc.name} ${isRunning ? "started" : "stopped"}`);
+    }
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => { toast.classList.add("opacity-0", "translate-y-2"); }, 2500);
+    }
+    renderServices();
+  </script>
+</body>
+</html>
