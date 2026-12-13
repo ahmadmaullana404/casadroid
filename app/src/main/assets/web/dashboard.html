@@ -15,234 +15,187 @@
       theme: {
         extend: {
           colors: {
-            "on-tertiary-fixed": "#002113",
-            "secondary-fixed-dim": "#b4c5ff",
-            "surface-dim": "#d2d9f4",
-            "surface-container": "#eaedff",
-            "surface-container-highest": "#dae2fd",
-            "on-tertiary": "#ffffff",
-            "secondary-container": "#316bf3",
-            "primary-fixed-dim": "#89ceff",
-            "error-container": "#ffdad6",
-            "outline": "#6e7881",
             "primary": "#006591",
-            "on-surface-variant": "#3e4850",
-            "surface-container-low": "#f2f3ff",
-            "inverse-on-surface": "#eef0ff",
-            "error": "#ba1a1a",
-            "on-tertiary-fixed-variant": "#005236",
-            "surface-container-lowest": "#ffffff",
-            "tertiary-container": "#00b17b",
-            "surface-bright": "#faf8ff",
-            "tertiary-fixed-dim": "#4edea3",
-            "on-primary-fixed": "#001e2f",
-            "surface-container-high": "#e2e7ff",
-            "on-secondary-fixed": "#00174b",
-            "on-secondary-fixed-variant": "#003ea8",
-            "on-error-container": "#93000a",
-            "tertiary-fixed": "#6ffbbe",
-            "outline-variant": "#bec8d2",
-            "on-secondary": "#ffffff",
-            "tertiary": "#006c49",
-            "secondary-fixed": "#dbe1ff",
-            "on-surface": "#131b2e",
-            "primary-fixed": "#c9e6ff",
-            "on-tertiary-container": "#003b26",
-            "inverse-surface": "#283044",
-            "secondary": "#0051d5",
-            "background": "#faf8ff",
-            "on-primary-fixed-variant": "#004c6e",
-            "surface-tint": "#006591",
-            "on-secondary-container": "#fefcff",
-            "on-primary-container": "#003751",
-            "surface": "#faf8ff",
-            "on-error": "#ffffff",
             "primary-container": "#0ea5e9",
-            "inverse-primary": "#89ceff",
+            "primary-fixed": "#c9e6ff",
             "on-primary": "#ffffff",
-            "on-background": "#131b2e",
-            "surface-variant": "#dae2fd"
+            "inverse-primary": "#89ceff",
+            "secondary": "#0051d5",
+            "secondary-fixed": "#dbe1ff",
+            "tertiary": "#006c49",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary-fixed-dim": "#4edea3",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "surface": "#faf8ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f3ff",
+            "surface-container": "#eaedff",
+            "on-surface": "#131b2e",
+            "on-surface-variant": "#3e4850",
+            "inverse-surface": "#283044",
+            "inverse-on-surface": "#eef0ff",
+            "outline": "#6e7881",
+            "outline-variant": "#bec8d2"
           },
-          borderRadius: {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          fontFamily: {
-            sans: ["Inter", "sans-serif"]
-          }
+          fontFamily: { sans: ["Inter", "sans-serif"] }
         }
       }
     };
   </script>
-  <style>
-    body { font-family: 'Inter', sans-serif; min-height: 100dvh; }
-    .glass-card {
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-    }
-    .glass-card:hover {
-      box-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-    }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-  </style>
+  <style>body { font-family: 'Inter', sans-serif; min-height: 100dvh; } .tabular-nums { font-variant-numeric: tabular-nums; }</style>
 </head>
-<body class="bg-surface dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface min-h-screen transition-colors duration-200 selection:bg-primary-fixed selection:text-on-primary-fixed">
-  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest/85 dark:bg-inverse-surface/90 backdrop-blur-md shadow-sm dark:shadow-none transition-colors duration-200">
+<body class="bg-surface dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface min-h-screen transition-colors duration-200">
+  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest/90 dark:bg-inverse-surface/90 backdrop-blur-md shadow-sm">
     <div class="w-full px-4 sm:px-6 py-3 flex items-center justify-between max-w-7xl mx-auto">
-      <a class="flex items-center gap-3 group" href="dashboard.html">
-        <div class="w-9 h-9 rounded-xl bg-primary-fixed dark:bg-on-primary-fixed-variant flex items-center justify-center text-primary dark:text-inverse-primary shadow-sm transition-transform duration-200 group-hover:scale-105">
+      <a class="flex items-center gap-3" href="dashboard.html">
+        <div class="w-9 h-9 rounded-xl bg-primary-fixed dark:bg-on-surface flex items-center justify-center text-primary dark:text-inverse-primary">
           <span class="material-symbols-outlined text-[22px]">dns</span>
         </div>
-        <span class="text-xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">HomeServer</span>
+        <span class="text-xl font-bold tracking-tight">HomeServer</span>
       </a>
-      <div class="flex items-center gap-2 sm:gap-4">
-        <button aria-label="Toggle Light or Dark Mode" class="relative inline-flex items-center h-8 w-16 rounded-full bg-surface-container-high dark:bg-on-surface p-1 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-container" id="theme-toggle" type="button">
-          <span class="sr-only">Toggle theme</span>
-          <span class="flex items-center justify-between w-full px-1 text-on-surface-variant dark:text-surface-variant">
-            <span class="material-symbols-outlined text-[16px] text-primary dark:text-surface-variant">light_mode</span>
-            <span class="material-symbols-outlined text-[16px] text-on-surface-variant dark:text-inverse-primary">dark_mode</span>
-          </span>
-          <span class="absolute left-1 w-6 h-6 rounded-full bg-surface-container-lowest dark:bg-primary-container shadow-sm transform transition-transform duration-200 dark:translate-x-8 flex items-center justify-center" id="theme-thumb"></span>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button aria-label="Toggle Dark Mode" class="p-2 rounded-lg bg-surface-container-low dark:bg-on-surface border border-outline-variant/60 dark:border-outline/40" id="theme-toggle" type="button">
+          <span class="material-symbols-outlined text-[18px]" id="theme-icon">dark_mode</span>
         </button>
-        <div class="hidden sm:flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full bg-surface-container-low dark:bg-on-surface/40">
-          <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-semibold">A</div>
-          <span class="text-sm font-medium text-on-surface dark:text-inverse-on-surface">Admin</span>
-        </div>
-        <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" id="logout-btn" title="Logout" type="button">
+        <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-surface text-sm font-medium" id="logout-btn" type="button">
           <span class="material-symbols-outlined text-[20px]">logout</span>
-          <span class="hidden md:inline text-sm font-medium">Logout</span>
+          <span class="hidden md:inline">Logout</span>
         </button>
       </div>
     </div>
   </header>
+
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <section aria-label="System Monitoring">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[18px] text-primary dark:text-inverse-primary">memory</span>
-              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Temp</span>
-            </div>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/60 dark:bg-on-primary-fixed-variant/50 text-on-primary-fixed-variant dark:text-primary-fixed text-[11px] font-semibold tabular-nums" id="cpu-temp">42°C</span>
-          </div>
-          <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="temp-val">42.0°C</span>
-            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant">32-bit ARM</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-surface-container-high dark:bg-on-surface overflow-hidden">
-            <div class="h-full bg-primary-container rounded-full transition-all duration-500" id="temp-bar" style="width: 42%;"></div>
-          </div>
+    <section aria-label="System Monitoring" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Temp</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-fixed text-primary tabular-nums" id="cpu-temp">42.0°C</span>
         </div>
-        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[18px] text-secondary dark:text-secondary-fixed-dim">developer_board</span>
-              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">RAM Usage</span>
-            </div>
-            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="ram-percent">40%</span>
-          </div>
-          <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="ram-used">1.2 GB</span>
-            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="ram-total">/ 3.0 GB</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-surface-container-high dark:bg-on-surface overflow-hidden">
-            <div class="h-full bg-secondary-container rounded-full transition-all duration-500" id="ram-bar" style="width: 40%;"></div>
-          </div>
+        <div class="text-2xl font-semibold tabular-nums" id="temp-val">42.0°C</div>
+      </div>
+
+      <div class="bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">RAM Usage</span>
+          <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="ram-percent">40%</span>
         </div>
-        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[18px] text-tertiary dark:text-tertiary-fixed-dim">hard_drive</span>
-              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Storage</span>
-            </div>
-            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="storage-percent">44%</span>
-          </div>
-          <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="storage-used">14.2 GB</span>
-            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="storage-total">/ 32.0 GB</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-surface-container-high dark:bg-on-surface overflow-hidden">
-            <div class="h-full bg-tertiary-container rounded-full transition-all duration-500" id="storage-bar" style="width: 44%;"></div>
-          </div>
-        </div>
-        <div class="glass-card bg-surface-container-lowest/80 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[18px] text-tertiary dark:text-tertiary-fixed-dim">battery_charging_full</span>
-              <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Power &amp; IP</span>
-            </div>
-            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-tertiary dark:text-tertiary-fixed-dim">
-              <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
-              Online
-            </span>
-          </div>
-          <div class="flex items-baseline justify-between mb-1.5">
-            <span class="text-2xl font-semibold text-on-surface dark:text-inverse-on-surface tabular-nums" id="battery-level">88%</span>
-            <span class="text-[11px] font-semibold text-tertiary dark:text-tertiary-fixed-dim" id="charging-label">Charging</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-on-surface-variant dark:text-surface-variant">
-            <span class="material-symbols-outlined text-[14px]">lan</span>
-            <span class="text-xs font-medium tabular-nums truncate" id="host-ip-label">192.168.1.15:8080</span>
-          </div>
+        <div class="flex items-baseline justify-between">
+          <span class="text-2xl font-semibold tabular-nums" id="ram-used">1.2 GB</span>
+          <span class="text-xs text-on-surface-variant dark:text-surface-variant tabular-nums" id="ram-total">/ 3.0 GB</span>
         </div>
       </div>
+
+      <div class="bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Storage</span>
+          <span class="text-[11px] font-semibold text-on-surface-variant dark:text-surface-variant tabular-nums" id="storage-percent">44%</span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span class="text-2xl font-semibold tabular-nums" id="storage-used">14.2 GB</span>
+          <span class="text-xs text-on-surface-variant dark:text-surface-variant tabular-nums" id="storage-total">/ 32.0 GB</span>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Power &amp; IP</span>
+          <span class="text-[11px] font-semibold text-tertiary dark:text-tertiary-fixed-dim" id="charging-label">Charging</span>
+        </div>
+        <div class="text-2xl font-semibold tabular-nums" id="battery-level">88%</div>
+        <div class="text-xs text-on-surface-variant dark:text-surface-variant tabular-nums truncate mt-1" id="host-ip-label">192.168.1.15:8080</div>
+      </div>
     </section>
-    <section aria-label="Quick Access">
-      <a class="glass-card group flex items-center justify-between bg-surface-container-lowest/90 dark:bg-on-surface/60 border border-outline-variant/60 dark:border-outline/30 rounded-xl p-4 sm:p-5 transition-all duration-200 hover:border-primary-container/60" href="storage.html">
+
+    <section>
+      <a class="flex items-center justify-between bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant/60 dark:border-outline/30 rounded-xl p-4 sm:p-5 hover:border-primary-container transition-colors" href="storage.html">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center">
             <span class="material-symbols-outlined text-[26px]">cloud_done</span>
           </div>
           <div>
-            <h2 class="text-base font-semibold text-on-surface dark:text-inverse-on-surface">Cloud Storage</h2>
-            <p class="text-sm text-on-surface-variant dark:text-surface-variant">Browse, upload &amp; manage server files</p>
+            <h2 class="text-base font-semibold">Cloud Storage</h2>
+            <p class="text-sm text-on-surface-variant dark:text-surface-variant">Browse, upload &amp; download all files (.apk, .jpg, .img, etc.)</p>
           </div>
         </div>
-        <div class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-on-surface flex items-center justify-center text-on-surface-variant dark:text-surface-variant group-hover:bg-primary-fixed group-hover:text-primary transition-colors duration-200">
-          <span class="material-symbols-outlined text-[20px]">chevron_right</span>
-        </div>
+        <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
       </a>
     </section>
-    <section aria-label="Service Manager" class="space-y-4">
+
+    <section class="space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold text-on-surface dark:text-inverse-on-surface">Service Manager</h2>
-        <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">On-Demand Installer • 4 Services</span>
+        <div>
+          <h2 class="text-lg font-semibold">CLI Shortcuts</h2>
+          <p class="text-xs text-on-surface-variant dark:text-surface-variant">Tambah shortcut perintah CLI dan jalankan langsung</p>
+        </div>
+        <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-semibold shadow-sm active:scale-95" id="btn-add-shortcut" type="button">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          <span>Tambah CLI</span>
+        </button>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="services-grid"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="shortcuts-grid"></div>
+
+      <div class="hidden bg-on-surface text-inverse-on-surface rounded-xl p-4 font-mono text-xs space-y-2" id="cli-console-box">
+        <div class="flex items-center justify-between border-b border-outline/30 pb-1.5">
+          <span class="font-semibold text-primary-container" id="cli-console-title">CLI Output</span>
+          <button class="text-xs underline" id="cli-console-close" type="button">Tutup</button>
+        </div>
+        <pre class="whitespace-pre-wrap break-all max-h-60 overflow-y-auto" id="cli-console-output"></pre>
+      </div>
     </section>
   </main>
+
+  <div class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" id="shortcut-modal">
+    <div class="w-full max-w-md bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold">Tambah Shortcut CLI</h3>
+        <button class="p-1 rounded-lg hover:bg-surface-container dark:hover:bg-on-surface" id="close-shortcut-modal" type="button">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form class="space-y-3" id="shortcut-form">
+        <div>
+          <label class="block text-xs font-medium mb-1">Nama Shortcut</label>
+          <input class="w-full rounded-lg bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant dark:border-outline px-3 py-2 text-sm" id="sc-name" placeholder="Contoh: Cek Folder Cloud" required type="text" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1">Perintah CLI</label>
+          <input class="w-full rounded-lg bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant dark:border-outline px-3 py-2 text-sm font-mono" id="sc-cmd" placeholder="Contoh: ls -la" required type="text" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button class="px-4 py-2 rounded-lg border border-outline-variant text-sm" id="cancel-shortcut-modal" type="button">Batal</button>
+          <button class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-semibold" type="submit">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200" id="toast">
     <div class="bg-on-surface dark:bg-surface-container-lowest text-inverse-on-surface dark:text-on-surface px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
       <span class="material-symbols-outlined text-[18px] text-primary-container">info</span>
       <span id="toast-message">Action completed</span>
     </div>
   </div>
+
   <script>
     const THEME_KEY = "pocketsERVER_theme";
-    const SERVICES_KEY = "pocketsERVER_services_v1";
+    const SHORTCUTS_KEY = "pocketsERVER_cli_shortcuts_v1";
     const htmlEl = document.documentElement;
-    const themeToggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
     function applyTheme(theme) {
       const isDark = theme === "dark";
       htmlEl.classList.toggle("dark", isDark);
       htmlEl.classList.toggle("light", !isDark);
+      themeIcon.textContent = isDark ? "light_mode" : "dark_mode";
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
-    themeToggleBtn.addEventListener("click", () => {
-      applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark");
-    });
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      showToast("Logged out of HomeServer session");
-      setTimeout(() => { window.location.href = "login.html"; }, 500);
-    });
-    if (window.location.host) {
-      document.getElementById("host-ip-label").textContent = window.location.host;
-    }
+    document.getElementById("theme-toggle").addEventListener("click", () => applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark"));
+    document.getElementById("logout-btn").addEventListener("click", () => { window.location.href = "login.html"; });
+    if (window.location.host) document.getElementById("host-ip-label").textContent = window.location.host;
+
     async function refreshStats() {
       try {
         const res = await fetch("/api/stats");
@@ -252,7 +205,6 @@
         document.getElementById("ram-used").textContent = (d.ramUsedMb / 1024).toFixed(1) + " GB";
         document.getElementById("ram-total").textContent = "/ " + (d.ramTotalMb / 1024).toFixed(1) + " GB";
         document.getElementById("ram-percent").textContent = ramPct + "%";
-        document.getElementById("ram-bar").style.width = ramPct + "%";
 
         const stUsed = parseFloat(d.storageUsedGb) || 0;
         const stTot = parseFloat(d.storageTotalGb) || 1;
@@ -260,111 +212,113 @@
         document.getElementById("storage-used").textContent = stUsed.toFixed(1) + " GB";
         document.getElementById("storage-total").textContent = "/ " + stTot.toFixed(1) + " GB";
         document.getElementById("storage-percent").textContent = stPct + "%";
-        document.getElementById("storage-bar").style.width = stPct + "%";
 
         document.getElementById("battery-level").textContent = (d.batteryPct ?? 0) + "%";
         document.getElementById("charging-label").textContent = d.charging ? "Charging" : "Battery";
         const t = Number(d.tempC ?? 0).toFixed(1);
         document.getElementById("temp-val").textContent = t + "°C";
         document.getElementById("cpu-temp").textContent = t + "°C";
-        document.getElementById("temp-bar").style.width = Math.min(100, Math.max(5, Math.round((d.tempC ?? 0) * 1.2))) + "%";
       } catch (_) {}
     }
     refreshStats();
     setInterval(refreshStats, 5000);
 
-    const defaultServices = [
-      { id: "nginx", name: "Nginx", desc: "Lightweight web server & reverse proxy", icon: "public", installed: false, running: false },
-      { id: "php", name: "PHP", desc: "Server-side scripting & PHP-FPM runtime", icon: "code", installed: false, running: false },
-      { id: "postgresql", name: "PostgreSQL", desc: "Relational database management system", icon: "database", installed: false, running: false },
-      { id: "9router", name: "9Router", desc: "Network routing & proxy service", icon: "router", installed: false, running: false }
-    ];
-    let services = JSON.parse(localStorage.getItem(SERVICES_KEY) || "null") || defaultServices;
-    function saveServices() { localStorage.setItem(SERVICES_KEY, JSON.stringify(services)); }
-    function getStatusBadgeHTML(svc) {
-      if (!svc.installed) {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-1 rounded-full bg-surface-container-low dark:bg-on-surface text-on-surface-variant dark:text-surface-variant text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span><span>Not Installed</span></span>`;
+    let shortcuts = JSON.parse(localStorage.getItem(SHORTCUTS_KEY) || "[]");
+    function saveShortcuts() { localStorage.setItem(SHORTCUTS_KEY, JSON.stringify(shortcuts)); }
+
+    function renderShortcuts() {
+      const grid = document.getElementById("shortcuts-grid");
+      if (!shortcuts.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-surface-container-lowest dark:bg-on-surface/40 border border-dashed border-outline-variant dark:border-outline rounded-xl p-6 text-center space-y-2">
+            <p class="text-sm font-medium">Belum ada shortcut CLI</p>
+            <p class="text-xs text-on-surface-variant dark:text-surface-variant">Klik tombol <strong>+ Tambah CLI</strong> di kanan atas untuk menambahkan perintah.</p>
+          </div>`;
+        return;
       }
-      if (svc.running) {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-1 rounded-full bg-tertiary-fixed/80 dark:bg-on-tertiary-fixed-variant/50 text-on-tertiary-fixed-variant dark:text-tertiary-fixed text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span><span>Running</span></span>`;
-      }
-      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-1 rounded-full bg-error-container/70 dark:bg-on-error-container/40 text-on-error-container dark:text-error-container text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-error"></span><span>Stopped</span></span>`;
-    }
-    function renderServices() {
-      const grid = document.getElementById("services-grid");
-      grid.innerHTML = services.map((svc) => `
-        <div class="glass-card bg-surface-container-lowest/85 dark:bg-on-surface/50 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-5 flex flex-col justify-between gap-5 transition-all duration-200" data-id="${svc.id}">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-primary-fixed/70 dark:bg-on-primary-fixed-variant/40 text-primary dark:text-inverse-primary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[26px]">${svc.icon}</span>
+
+      grid.innerHTML = shortcuts.map((sc) => `
+        <div class="bg-surface-container-lowest dark:bg-on-surface/40 border border-outline-variant/50 dark:border-outline/30 rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-primary dark:text-inverse-primary">terminal</span>
+                <h3 class="text-sm font-semibold truncate">${sc.name}</h3>
               </div>
-              <div>
-                <h3 class="text-base font-semibold text-on-surface dark:text-inverse-on-surface">${svc.name}</h3>
-                ${getStatusBadgeHTML(svc)}
-              </div>
+              <code class="mt-2 block text-xs font-mono bg-surface-container-low dark:bg-inverse-surface px-2.5 py-1.5 rounded-lg truncate">${sc.cmd}</code>
             </div>
+            <button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error shrink-0" onclick="deleteShortcut('${sc.id}')" title="Hapus" type="button">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
           </div>
-          <p class="text-sm text-on-surface-variant dark:text-surface-variant">${svc.desc}</p>
-          <div class="pt-3 border-t border-outline-variant/30 dark:border-outline/20">
-            ${!svc.installed ? `
-              <button class="w-full py-2 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-sm" onclick="installService('${svc.id}', this)" type="button">
-                <span class="material-symbols-outlined text-[18px]">download</span>
-                <span>Install</span>
-              </button>
-            ` : `
-              <div class="flex items-center justify-between">
-                <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                  <input ${svc.running ? "checked" : ""} class="sr-only peer" onchange="toggleService('${svc.id}', this.checked)" type="checkbox" />
-                  <div class="relative w-10 h-5 bg-outline-variant dark:bg-outline rounded-full peer peer-checked:bg-primary-container transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-surface-container-lowest after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5 shadow-sm"></div>
-                  <span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">${svc.running ? "Running" : "Stopped"}</span>
-                </label>
-                <div class="flex items-center gap-1.5">
-                  <button class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-on-surface text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface flex items-center justify-center transition-all duration-200 active:scale-95" onclick="showToast('Restarting ${svc.name}...')" title="Restart" type="button">
-                    <span class="material-symbols-outlined text-[18px]">restart_alt</span>
-                  </button>
-                  <button class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-on-surface text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface flex items-center justify-center transition-all duration-200 active:scale-95" onclick="showToast('Opening ${svc.name} config...')" title="Config" type="button">
-                    <span class="material-symbols-outlined text-[18px]">tune</span>
-                  </button>
-                </div>
-              </div>
-            `}
-          </div>
-        </div>
-      `).join("");
+          <button class="w-full py-2 px-3 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95" onclick="runShortcut('${sc.id}')" type="button">
+            <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+            <span>Jalankan CLI</span>
+          </button>
+        </div>`).join("");
     }
-    function installService(id, btn) {
-      const svc = services.find((s) => s.id === id);
-      if (!svc) return;
-      btn.disabled = true;
-      btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Installing...</span>`;
-      showToast(`Installing ${svc.name} (32-bit package)...`);
-      setTimeout(() => {
-        svc.installed = true;
-        svc.running = true;
-        saveServices();
-        renderServices();
-        showToast(`${svc.name} installed and started`);
-      }, 1100);
+
+    const modal = document.getElementById("shortcut-modal");
+    document.getElementById("btn-add-shortcut").addEventListener("click", () => {
+      document.getElementById("sc-name").value = "";
+      document.getElementById("sc-cmd").value = "";
+      modal.classList.remove("hidden");
+    });
+    document.getElementById("close-shortcut-modal").addEventListener("click", () => modal.classList.add("hidden"));
+    document.getElementById("cancel-shortcut-modal").addEventListener("click", () => modal.classList.add("hidden"));
+    document.getElementById("cli-console-close").addEventListener("click", () => document.getElementById("cli-console-box").classList.add("hidden"));
+
+    document.getElementById("shortcut-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("sc-name").value.trim();
+      const cmd = document.getElementById("sc-cmd").value.trim();
+      if (!name || !cmd) return;
+      shortcuts.push({ id: String(Date.now()), name, cmd });
+      saveShortcuts();
+      renderShortcuts();
+      modal.classList.add("hidden");
+      showToast(`Shortcut "${name}" ditambahkan`);
+    });
+
+    async function runShortcut(id) {
+      const sc = shortcuts.find((s) => s.id === id);
+      if (!sc) return;
+      const box = document.getElementById("cli-console-box");
+      const title = document.getElementById("cli-console-title");
+      const out = document.getElementById("cli-console-output");
+      box.classList.remove("hidden");
+      title.textContent = `$ ${sc.cmd}`;
+      out.textContent = "Menjalankan...";
+      try {
+        const res = await fetch("/api/cli/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cmd: sc.cmd })
+        });
+        const data = await res.json();
+        out.textContent = data.output || "(Tidak ada output)";
+      } catch (err) {
+        out.textContent = "Gagal menjalankan perintah: " + err.message;
+      }
     }
-    function toggleService(id, isRunning) {
-      const svc = services.find((s) => s.id === id);
-      if (!svc) return;
-      svc.running = isRunning;
-      saveServices();
-      renderServices();
-      showToast(`${svc.name} ${isRunning ? "started" : "stopped"}`);
+
+    function deleteShortcut(id) {
+      shortcuts = shortcuts.filter((s) => s.id !== id);
+      saveShortcuts();
+      renderShortcuts();
+      showToast("Shortcut dihapus");
     }
+
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById("toast");
-      const toastMsg = document.getElementById("toast-message");
-      toastMsg.textContent = message;
+      document.getElementById("toast-message").textContent = message;
       toast.classList.remove("opacity-0", "translate-y-2");
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => { toast.classList.add("opacity-0", "translate-y-2"); }, 2500);
     }
-    renderServices();
+
+    renderShortcuts();
   </script>
 </body>
 </html>

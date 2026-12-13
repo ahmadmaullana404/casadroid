@@ -15,260 +15,197 @@
       theme: {
         extend: {
           colors: {
-            "on-secondary-container": "#fefcff",
-            "surface-bright": "#faf8ff",
-            "outline": "#6e7881",
-            "on-error": "#ffffff",
-            "on-secondary-fixed": "#00174b",
-            "error": "#ba1a1a",
-            "on-primary-fixed-variant": "#004c6e",
-            "on-primary-container": "#003751",
-            "background": "#faf8ff",
-            "on-surface": "#131b2e",
-            "on-tertiary-container": "#003b26",
-            "on-tertiary-fixed": "#002113",
-            "error-container": "#ffdad6",
-            "on-tertiary": "#ffffff",
-            "tertiary-container": "#00b17b",
-            "surface-container-high": "#e2e7ff",
-            "surface-container": "#eaedff",
-            "on-background": "#131b2e",
-            "tertiary-fixed-dim": "#4edea3",
-            "tertiary": "#006c49",
-            "on-primary": "#ffffff",
             "primary": "#006591",
-            "tertiary-fixed": "#6ffbbe",
-            "secondary-fixed-dim": "#b4c5ff",
-            "on-secondary": "#ffffff",
-            "inverse-on-surface": "#eef0ff",
-            "outline-variant": "#bec8d2",
-            "secondary-container": "#316bf3",
-            "surface": "#faf8ff",
-            "on-error-container": "#93000a",
-            "surface-tint": "#006591",
-            "surface-dim": "#d2d9f4",
-            "inverse-surface": "#283044",
-            "on-surface-variant": "#3e4850",
-            "surface-variant": "#dae2fd",
-            "surface-container-lowest": "#ffffff",
-            "on-tertiary-fixed-variant": "#005236",
-            "on-primary-fixed": "#001e2f",
-            "primary-fixed": "#c9e6ff",
-            "inverse-primary": "#89ceff",
-            "primary-fixed-dim": "#89ceff",
-            "surface-container-low": "#f2f3ff",
-            "secondary-fixed": "#dbe1ff",
             "primary-container": "#0ea5e9",
-            "on-secondary-fixed-variant": "#003ea8",
+            "primary-fixed": "#c9e6ff",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#89ceff",
             "secondary": "#0051d5",
-            "surface-container-highest": "#dae2fd"
+            "secondary-fixed": "#dbe1ff",
+            "tertiary": "#006c49",
+            "tertiary-fixed": "#6ffbbe",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "surface": "#faf8ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f3ff",
+            "surface-container": "#eaedff",
+            "on-surface": "#131b2e",
+            "on-surface-variant": "#3e4850",
+            "inverse-surface": "#283044",
+            "inverse-on-surface": "#eef0ff",
+            "outline": "#6e7881",
+            "outline-variant": "#bec8d2"
           },
-          borderRadius: {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          fontFamily: {
-            sans: ["Inter", "sans-serif"]
-          }
+          fontFamily: { sans: ["Inter", "sans-serif"] }
         }
       }
     };
   </script>
-  <style>
-    body { font-family: 'Inter', sans-serif; min-height: 100dvh; }
-    .glass-card {
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .ambient-shadow {
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-    }
-    .ambient-shadow-hover:hover {
-      box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.09), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-    }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-  </style>
+  <style>body { font-family: 'Inter', sans-serif; min-height: 100dvh; } .tabular-nums { font-variant-numeric: tabular-nums; }</style>
 </head>
-<body class="bg-surface text-on-surface dark:bg-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col transition-colors duration-200">
-  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest/90 dark:bg-inverse-surface/90 glass-card shadow-sm dark:shadow-none">
+<body class="bg-surface text-on-surface dark:bg-inverse-surface dark:text-inverse-on-surface min-h-screen flex flex-col">
+  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest/90 dark:bg-inverse-surface/90 backdrop-blur-md shadow-sm">
     <div class="w-full px-4 sm:px-6 py-3 flex items-center justify-between max-w-7xl mx-auto">
-      <a class="flex items-center gap-3 group" href="dashboard.html">
-        <div class="w-9 h-9 rounded-lg bg-primary-fixed dark:bg-primary/20 flex items-center justify-center text-primary dark:text-inverse-primary transition-transform group-hover:scale-105">
+      <a class="flex items-center gap-3" href="dashboard.html">
+        <div class="w-9 h-9 rounded-lg bg-primary-fixed dark:bg-on-surface flex items-center justify-center text-primary dark:text-inverse-primary">
           <span class="material-symbols-outlined">dns</span>
         </div>
-        <div class="flex items-baseline gap-2.5">
-          <span class="text-xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">HomeServer</span>
-          <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-surface-container dark:bg-on-surface text-on-surface-variant dark:text-surface-variant">Cloud Storage</span>
-        </div>
+        <span class="text-xl font-bold tracking-tight">HomeServer</span>
       </a>
-      <div class="flex items-center gap-2 sm:gap-4">
-        <a class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-container-low dark:bg-on-surface/50 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="dashboard.html">
+      <div class="flex items-center gap-2">
+        <a class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-container-low dark:bg-on-surface" href="dashboard.html">
           <span class="material-symbols-outlined text-[16px]">arrow_back</span>
           <span>Dashboard</span>
         </a>
-        <button aria-label="Toggle Dark Mode" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low dark:bg-on-surface/50 border border-outline-variant/60 dark:border-outline/40 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/20 transition-all duration-200 active:scale-95" id="theme-toggle" type="button">
-          <span class="material-symbols-outlined text-[18px] text-primary dark:text-on-surface-variant">light_mode</span>
-          <div class="w-8 h-4 rounded-full bg-surface-variant dark:bg-primary-container relative transition-colors duration-200">
-            <div class="w-3 h-3 rounded-full bg-surface-container-lowest absolute top-0.5 left-0.5 dark:translate-x-4 transition-transform duration-200 shadow-sm"></div>
-          </div>
-          <span class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-inverse-primary">dark_mode</span>
+        <button aria-label="Toggle Dark Mode" class="p-2 rounded-lg bg-surface-container-low dark:bg-on-surface border border-outline-variant/60 dark:border-outline/40" id="theme-toggle" type="button">
+          <span class="material-symbols-outlined text-[18px]" id="theme-icon">dark_mode</span>
         </button>
       </div>
     </div>
   </header>
-  <div class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row gap-6">
-    <aside class="w-full md:w-64 shrink-0 flex flex-col justify-between bg-surface-container-lowest/80 dark:bg-inverse-surface/80 glass-card rounded-xl border border-outline-variant/50 dark:border-outline/30 p-4 ambient-shadow h-fit">
-      <div>
-        <div class="px-3 mb-3">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant dark:text-surface-variant">Storage Root</span>
-        </div>
-        <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-primary-fixed/60 dark:bg-primary/25 text-primary dark:text-inverse-primary font-semibold" id="btn-root-home" type="button">
-          <div class="flex items-center gap-3">
-            <span class="material-symbols-outlined text-[20px]">folder_shared</span>
-            <span class="text-sm">PocketServerCloud</span>
-          </div>
-        </button>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-5">
+    <section class="bg-surface-container-lowest dark:bg-on-surface/40 rounded-xl border border-outline-variant/50 dark:border-outline/30 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-sm font-semibold">
+        <button class="text-primary dark:text-inverse-primary hover:underline" id="btn-root" type="button">Root</button>
+        <span>/</span>
+        <span id="breadcrumb-path"></span>
       </div>
-    </aside>
-    <main class="flex-1 flex flex-col gap-5 min-w-0">
-      <section class="bg-surface-container-lowest/80 dark:bg-inverse-surface/80 glass-card rounded-xl border border-outline-variant/50 dark:border-outline/30 p-4 ambient-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex items-center gap-2 text-sm font-semibold" id="breadcrumb">
-          <span>/</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="relative flex-1 sm:flex-initial sm:w-56">
-            <span class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
-            <input class="w-full pl-9 pr-3 py-2 text-sm bg-surface-container-lowest dark:bg-on-surface/50 text-on-surface dark:text-inverse-on-surface border border-outline-variant dark:border-outline/50 rounded-lg focus:outline-none focus:border-primary-container" id="file-search" placeholder="Search files..." type="text" />
-          </div>
-          <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low dark:bg-on-surface/50 hover:bg-surface-container text-on-surface dark:text-inverse-on-surface border border-outline-variant/70 text-sm font-medium" id="btn-new-folder" type="button">
-            <span class="material-symbols-outlined text-[18px]">create_new_folder</span>
-            <span>New Folder</span>
-          </button>
-          <label class="cursor-pointer flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium shadow-sm">
-            <span class="material-symbols-outlined text-[18px]">upload_file</span>
-            <span>Upload File</span>
-            <input class="hidden" id="file-upload-input" multiple type="file" />
-          </label>
-        </div>
-      </section>
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="files-container"></section>
-    </main>
-  </div>
-  <div class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200" id="toast">
-    <div class="bg-on-surface dark:bg-surface-container-lowest text-inverse-on-surface dark:text-on-surface px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
-      <span class="material-symbols-outlined text-[18px] text-primary-container">info</span>
-      <span id="toast-message">Action completed</span>
-    </div>
-  </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input class="w-full sm:w-56 px-3 py-2 text-sm bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg" id="file-search" placeholder="Cari file (.apk, .jpg, .img...)" type="text" />
+        <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low dark:bg-inverse-surface border border-outline-variant dark:border-outline text-sm font-medium" id="btn-new-folder" type="button">
+          <span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+          <span>New Folder</span>
+        </button>
+        <label class="cursor-pointer flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">upload_file</span>
+          <span>Upload File</span>
+          <input class="hidden" id="file-upload-input" multiple type="file" />
+        </label>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="files-container"></section>
+  </main>
+
   <script>
     const THEME_KEY = "pocketsERVER_theme";
     const htmlEl = document.documentElement;
+    const themeIcon = document.getElementById("theme-icon");
     function applyTheme(theme) {
       const isDark = theme === "dark";
       htmlEl.classList.toggle("dark", isDark);
       htmlEl.classList.toggle("light", !isDark);
+      themeIcon.textContent = isDark ? "light_mode" : "dark_mode";
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark");
-    });
+    document.getElementById("theme-toggle").addEventListener("click", () => applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark"));
 
     let currentPath = "";
     let currentItems = [];
 
     function formatSize(bytes) {
-      if (!bytes) return "0 B";
+      if (!bytes || bytes <= 0) return "0 B";
       if (bytes < 1024) return bytes + " B";
       if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+    }
+
+    function getFileIcon(name, isDir) {
+      if (isDir) return { icon: "folder", style: "bg-primary-fixed text-primary" };
+      const n = name.toLowerCase();
+      if (n.endsWith(".apk")) return { icon: "android", style: "bg-tertiary-fixed text-tertiary" };
+      if (/\.(jpg|jpeg|png|gif|webp|img|iso|raw)$/.test(n)) return { icon: "image", style: "bg-secondary-fixed text-secondary" };
+      if (/\.(mp4|mkv|avi|mov)$/.test(n)) return { icon: "movie", style: "bg-primary-fixed text-primary" };
+      if (/\.(zip|rar|7z|tar|gz)$/.test(n)) return { icon: "folder_zip", style: "bg-secondary-fixed text-secondary" };
+      return { icon: "description", style: "bg-surface-container text-on-surface-variant" };
     }
 
     async function loadFiles(path = "") {
       currentPath = path;
-      document.getElementById("breadcrumb").textContent = "/" + (currentPath || "");
+      document.getElementById("breadcrumb-path").textContent = currentPath || "/";
       try {
         const res = await fetch("/api/files?path=" + encodeURIComponent(currentPath));
-        if (!res.ok) throw new Error("API offline");
+        if (!res.ok) throw new Error("offline");
         const data = await res.json();
         currentItems = data.items || [];
       } catch (_) {
-        currentItems = [
-          { name: "Photos", isDir: true, size: 0 },
-          { name: "Backups", isDir: true, size: 0 },
-          { name: "README.txt", isDir: false, size: 1280 }
-        ];
+        currentItems = [];
       }
       renderFiles(document.getElementById("file-search").value);
     }
 
     function renderFiles(filter = "") {
-      const q = filter.toLowerCase();
-      const filtered = currentItems.filter((it) => it.name.toLowerCase().includes(q));
+      const q = (filter || "").toLowerCase();
+      const sorted = [...currentItems]
+        .filter((it) => it.name.toLowerCase().includes(q))
+        .sort((a, b) => (b.isDir === a.isDir ? a.name.localeCompare(b.name) : (b.isDir ? 1 : -1)));
+
       const container = document.getElementById("files-container");
-      container.innerHTML = filtered.map((it) => {
-        const itemRel = currentPath ? (currentPath + "/" + it.name) : it.name;
+      if (!sorted.length) {
+        container.innerHTML = `<p class="text-sm text-on-surface-variant col-span-full py-8 text-center">Belum ada file atau folder di sini.</p>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map((it) => {
+        const rel = currentPath ? `${currentPath}/${it.name}` : it.name;
+        const url = `/api/files/download?path=${encodeURIComponent(rel)}`;
+        const meta = getFileIcon(it.name, it.isDir);
         return `
-          <div class="file-item bg-surface-container-lowest/85 dark:bg-inverse-surface/85 glass-card rounded-xl border border-outline-variant/50 dark:border-outline/30 p-4 ambient-shadow flex flex-col justify-between gap-3">
+          <div class="bg-surface-container-lowest dark:bg-on-surface/40 rounded-xl border border-outline-variant/50 dark:border-outline/30 p-4 flex flex-col justify-between gap-3">
             <div class="flex items-start justify-between gap-2">
-              <button class="flex items-center gap-3 text-left min-w-0" onclick="${it.isDir ? `loadFiles('${itemRel.replace(/'/g, "\\'")}')` : `window.open('/api/files/download?path=${encodeURIComponent(itemRel)}', '_blank')`}" type="button">
-                <div class="w-11 h-11 rounded-xl bg-primary-fixed/70 dark:bg-primary/25 text-primary dark:text-inverse-primary flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-[24px]">${it.isDir ? "folder" : "description"}</span>
+              <button class="flex items-center gap-3 text-left min-w-0 flex-1" onclick="${it.isDir ? `loadFiles('${rel.replace(/'/g, "\\'")}')` : `window.location.href='${url}'`}" type="button">
+                <div class="w-11 h-11 rounded-xl ${meta.style} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]">${meta.icon}</span>
                 </div>
-                <span class="text-sm font-semibold text-on-surface dark:text-inverse-on-surface truncate">${it.name}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold truncate">${it.name}</div>
+                  <div class="text-xs text-on-surface-variant dark:text-surface-variant tabular-nums">${it.isDir ? "Folder" : formatSize(it.size)}</div>
+                </div>
               </button>
-              <button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error" onclick="deleteItem('${itemRel.replace(/'/g, "\\'")}')" title="Delete" type="button">
+              <button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error shrink-0" onclick="deleteItem('${rel.replace(/'/g, "\\'")}')" title="Hapus" type="button">
                 <span class="material-symbols-outlined text-[18px]">delete</span>
               </button>
             </div>
-            <div class="text-xs text-on-surface-variant dark:text-surface-variant tabular-nums">
-              ${it.isDir ? "Folder" : formatSize(it.size)}
-            </div>
-          </div>
-        `;
+            ${!it.isDir ? `
+              <a class="w-full py-1.5 px-3 rounded-lg bg-primary-fixed/70 dark:bg-inverse-surface hover:bg-primary-container hover:text-on-primary text-primary dark:text-inverse-primary text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors" download="${it.name}" href="${url}">
+                <span class="material-symbols-outlined text-[16px]">download</span>
+                <span>Download</span>
+              </a>
+            ` : ""}
+          </div>`;
       }).join("");
     }
 
-    document.getElementById("btn-root-home").addEventListener("click", () => loadFiles(""));
+    document.getElementById("btn-root").addEventListener("click", () => loadFiles(""));
     document.getElementById("file-search").addEventListener("input", (e) => renderFiles(e.target.value));
 
     document.getElementById("btn-new-folder").addEventListener("click", async () => {
-      const name = prompt("New folder name:", "New Folder");
+      const name = prompt("Nama folder baru:", "New Folder");
       if (!name || !name.trim()) return;
       await fetch(`/api/files/mkdir?path=${encodeURIComponent(currentPath)}&name=${encodeURIComponent(name.trim())}`, { method: "POST" }).catch(() => {});
       loadFiles(currentPath);
-      showToast("Folder created");
     });
 
     document.getElementById("file-upload-input").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      for (const f of files) {
-        const buf = await f.arrayBuffer();
+      for (const f of Array.from(e.target.files || [])) {
+        const fd = new FormData();
+        fd.append("file", f);
         await fetch(`/api/files/upload?path=${encodeURIComponent(currentPath)}&filename=${encodeURIComponent(f.name)}`, {
           method: "POST",
-          body: buf
+          body: fd
         }).catch(() => {});
       }
       e.target.value = "";
       loadFiles(currentPath);
-      showToast("Upload finished");
     });
 
-    async function deleteItem(relPath) {
-      await fetch(`/api/files/delete?path=${encodeURIComponent(relPath)}`, { method: "POST" }).catch(() => {});
+    async function deleteItem(rel) {
+      await fetch(`/api/files/delete?path=${encodeURIComponent(rel)}`, { method: "POST" }).catch(() => {});
       loadFiles(currentPath);
-      showToast("Deleted");
-    }
-
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toast-message").textContent = message;
-      toast.classList.remove("opacity-0", "translate-y-2");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => { toast.classList.add("opacity-0", "translate-y-2"); }, 2500);
     }
 
     loadFiles("");

@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
@@ -22,7 +23,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import org.json.JSONObject
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
@@ -55,12 +59,49 @@ class MainActivity : AppCompatActivity() {
 
         requestStoragePermissionIfNeeded()
         refreshUiState()
+        checkForGitHubUpdate()
 
         btnInstall.setOnClickListener { runCoreInstall() }
         btnToggleServer.setOnClickListener {
             if (isRunning) stopServer() else startServer()
         }
         btnPassword.setOnClickListener { showPasswordDialog(allowCancel = true) }
+    }
+
+    private fun checkForGitHubUpdate() {
+        val versionUrl = "https://raw.githubusercontent.com/ahmadmaullana404/casadroid/main/version.json?t=" + System.currentTimeMillis()
+        Thread {
+            try {
+                val conn = URL(versionUrl).openConnection() as HttpURLConnection
+                conn.connectTimeout = 5000
+                conn.readTimeout = 5000
+                if (conn.responseCode == 200) {
+                    val body = conn.inputStream.bufferedReader().use { it.readText() }
+                    val json = JSONObject(body)
+                    val remoteCode = json.optInt("versionCode", BuildConfig.VERSION_CODE)
+                    val remoteName = json.optString("versionName", "latest")
+                    val apkUrl = json.optString("apkUrl", "https://github.com/ahmadmaullana404/casadroid/releases/latest")
+                    val notes = json.optString("notes", "Versi terbaru tersedia di GitHub.")
+
+                    if (remoteCode > BuildConfig.VERSION_CODE) {
+                        handler.post {
+                            if (!isFinishing) {
+                                AlertDialog.Builder(this@MainActivity)
+                                    .setTitle("Update Tersedia (v$remoteName)")
+                                    .setMessage("Versi terpasang: v${BuildConfig.VERSION_NAME}\nVersi baru: v$remoteName\n\n$notes")
+                                    .setPositiveButton("Download APK") { _, _ ->
+                                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)))
+                                    }
+                                    .setNegativeButton("Nanti", null)
+                                    .show()
+                            }
+                        }
+                    }
+                }
+                conn.disconnect()
+            } catch (_: Exception) {
+            }
+        }.start()
     }
 
     private fun requestStoragePermissionIfNeeded() {
@@ -178,11 +219,11 @@ class MainActivity : AppCompatActivity() {
             tvStatus.text = "Status: Belum Terpasang (Klik Install)"
             tvIpAddress.text = "IP: -"
         } else if (isRunning) {
-            tvStatus.text = "Status: Server Berjalan"
+            tvStatus.text = "Status: Server Berjalan (v${BuildConfig.VERSION_NAME})"
             tvIpAddress.text = "http://$ip:8080"
             btnToggleServer.text = "Stop Server"
         } else {
-            tvStatus.text = "Status: Server Berhenti"
+            tvStatus.text = "Status: Server Berhenti (v${BuildConfig.VERSION_NAME})"
             tvIpAddress.text = "http://$ip:8080"
             btnToggleServer.text = "Start Server"
         }

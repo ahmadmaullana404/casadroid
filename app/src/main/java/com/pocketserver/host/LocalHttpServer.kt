@@ -14,6 +14,7 @@ import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.util.concurrent.TimeUnit
 
 class LocalHttpServer(
     private val context: Context,
@@ -39,6 +40,7 @@ class LocalHttpServer(
             uri == "/api/files/upload" && session.method == Method.POST -> handleUpload(session)
             uri == "/api/files/download" -> handleDownload(session)
             uri == "/api/files/delete" && session.method == Method.POST -> handleDelete(session)
+            uri == "/api/cli/run" && session.method == Method.POST -> handleCliRun(session)
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not Found")
         }
     }
@@ -126,15 +128,37 @@ class LocalHttpServer(
         session.parseBody(files)
         val relPath = session.parms["path"] ?: ""
         val fileName = session.parms["filename"] ?: "uploaded.bin"
-        val tmpPath = files["file"] ?: return newFixedLengthResponse(Response.Status.BAD_REQUEST, "application/json", """{"error":"No file"}""")
+        val tmpPath = files["file"] ?: files["postData"]
+            ?: return newFixedLengthResponse(Response.Status.BAD_REQUEST, "application/json", """{"error":"No file"}""")
         val dest = File(File(cloudRoot, relPath), fileName).canonicalFile
         if (!dest.path.startsWith(cloudRoot.canonicalPath)) {
             return newFixedLengthResponse(Response.Status.BAD_REQUEST, "application/json", """{"error":"Invalid path"}""")
         }
-        FileInputStream(File(tmpPath)).use { input ->
-            FileOutputStream(dest).use { output -> input.copyTo(output) }
+        val tmpFile = File(tmpPath)
+        if (tmpFile.exists()) {
+            FileInputStream(tmpFile).use { input ->
+                FileOutputStream(dest).use { output -> input.copyTo(output) }
+            }
+        } else {
+            dest.writeBytes(tmpPath.toByteArray())
         }
         return newFixedLengthResponse(Response.Status.OK, "application/json", """{"ok":true,"name":"${dest.name}"}""")
+    }
+
+    private fun guessMimeType(name: String): String {
+        val lower = name.lowercase()
+        return when {
+            lower.endsWith(".apk") -> "application/vnd.android.package-archive"
+            lower.endsWith(".jpg") || lower.endsWith(".jpeg") -> "image/jpeg"
+            lower.endsWith(".png") -> "image/png"
+            lower.endsWith(".webp") -> "image/webp"
+            lower.endsWith(".gif") -> "image/gif"
+            lower.endsWith(".mp4") -> "video/mp4"
+            lower.endsWith(".pdf") -> "application/pdf"
+            lower.endsWith(".zip") -> "application/zip"
+            lower.endsWith(".txt") || lower.endsWith(".log") || lower.endsWith(".conf") -> "text/plain; charset=utf-8"
+            else -> "application/octet-stream"
+        }
     }
 
     private fun handleDownload(session: IHTTPSession): Response {
@@ -143,8 +167,9 @@ class LocalHttpServer(
         if (!file.path.startsWith(cloudRoot.canonicalPath) || !file.exists() || file.isDirectory) {
             return newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "File not found")
         }
-        val res = newChunkedResponse(Response.Status.OK, "application/octet-stream", FileInputStream(file))
+        val res = newChunkedResponse(Response.Status.OK, guessMimeType(file.name), FileInputStream(file))
         res.addHeader("Content-Disposition", "attachment; filename=\"${file.name}\"")
+        res.addHeader("Content-Length", file.length().toString())
         return res
     }
 
@@ -158,5 +183,38 @@ class LocalHttpServer(
         }
         target.deleteRecursively()
         return newFixedLengthResponse(Response.Status.OK, "application/json", """{"ok":true}""")
+    }
+
+    private fun handleCliRun(session: IHTTPSession): Response {
+        return try {
+            val body = HashMap<String, String>()
+            session.parseBody(body)
+            val raw = body["postData"] ?: "{}"
+            val cmd = JSONObject(raw).optString("cmd", "").trim()
+            if (cmd.isEmpty()) {
+                return newFixedLengthResponse(Response.Status.BAD_REQUEST, "application/json", """{"ok":false,"output":"Command kosong"}""")
+            }
+            val proc = ProcessBuilder("/system/bin/sh", "-c", cmd)
+                .directory(cloudRoot)
+                .redirectErrorStream(true)
+                .start()
+            val finished = proc.waitFor(15, TimeUnit.SECONDS)
+            if (!finished) {
+                proc.destroy()
+            }
+            val out = proc.inputStream.bufferedReader().use { it.readText() }
+            val res = JSONObject().apply {
+                put("ok", true)
+                put("exitCode", if (finished) proc.exitValue() else -1)
+                put("output", if (out.isBlank()) "(Selesai tanpa output)" else out)
+            }
+            newFixedLengthResponse(Response.Status.OK, "application/json", res.toString())
+        } catch (e: Exception) {
+            val err = JSONObject().apply {
+                put("ok", false)
+                put("output", "Error: ${e.message}")
+            }
+            newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json", err.toString())
+        }
     }
 }
